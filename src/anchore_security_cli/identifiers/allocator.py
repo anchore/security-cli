@@ -88,6 +88,15 @@ class Allocator:
                     lookups = self._process_record(r, aliases)
                     already_processed.update(lookups)
                 logging.info("Finish processing Wordfence CVE allocations")
+                logging.info("Start processing Spring CVE allocations")
+                for r in self.providers.spring.records:
+                    if r.id in already_processed:
+                        continue
+                    logging.debug(f"Processing {r.id}")
+                    aliases = self.providers.aliases_by_cve(r.id)
+                    lookups = self._process_record(r, aliases)
+                    already_processed.update(lookups)
+                logging.info("Finish processing Spring CVE allocations")
                 logging.info("Start processing GrypeDB extra CVE allocations")
                 for r in self.providers.grypedb_extras.records:
                     if r.id in already_processed:

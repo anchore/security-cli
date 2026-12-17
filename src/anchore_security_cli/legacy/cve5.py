@@ -88,6 +88,14 @@ def _process_cve_record(cve: CVERecord, curator: dict[str, Any], output_dir: str
             "digest": cve.snapshot["digest"][digest_algorithm],
             "digest_algorithm": digest_algorithm,
         }
+    elif "published" in cve.vuln.get("preliminary", {}):
+        # The CVE itself isn't published yet, so use the date of the advisory the record was created from.  Without
+        # this vunnel would set the published date to the current time on every run
+        published = cve.vuln["preliminary"]["published"].isoformat()
+        cve5["additionalMetadata"]["upstream"] = {
+            "datePublished": published,
+            "dateUpdated": published,
+        }
 
     disputed = cve.vuln.get("disputed")
     if disputed:

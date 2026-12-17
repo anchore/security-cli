@@ -29,6 +29,7 @@ from anchore_security_cli.identifiers.providers.rconsortium import RConsortium
 from anchore_security_cli.identifiers.providers.redhat import RedHat
 from anchore_security_cli.identifiers.providers.rockylinux import RockyLinux
 from anchore_security_cli.identifiers.providers.rustsec import RustSec
+from anchore_security_cli.identifiers.providers.spring import Spring
 from anchore_security_cli.identifiers.providers.suse import SUSE, OpenSUSE
 from anchore_security_cli.identifiers.providers.ubuntu import Ubuntu
 from anchore_security_cli.identifiers.providers.wordfence import Wordfence
@@ -68,6 +69,7 @@ class Providers:
     archlinux: ArchLinux
     bellsoft: BellSoft
     wordfence: Wordfence
+    spring: Spring
     grypedb_extras: GrypeDBExtraCVEs
 
     def aliases_by_cve(self, cve_id: str) -> list[str]:
@@ -143,6 +145,7 @@ def fetch_all() -> Providers:
         archlinux = executor.submit(ArchLinux)
         bellsoft = executor.submit(BellSoft)
         wordfence = executor.submit(Wordfence)
+        spring = executor.submit(Spring)
         grypedb_extras = executor.submit(GrypeDBExtraCVEs)
 
     return Providers(
@@ -177,5 +180,6 @@ def fetch_all() -> Providers:
         archlinux=archlinux.result(),
         bellsoft=bellsoft.result(),
         wordfence=wordfence.result(),
+        spring=spring.result(),
         grypedb_extras=grypedb_extras.result(),
     )
